@@ -386,6 +386,16 @@ impl<R: Runtime> AppManager<R> {
       .custom_scheme_url(scheme, https)
   }
 
+  /// Whether the runtime's webviews can read custom protocol request bodies, see
+  /// [`tauri_runtime::RuntimeHandle::custom_protocol_ipc`].
+  pub(crate) fn custom_protocol_ipc(&self) -> bool {
+    self
+      .runtime_handle
+      .get()
+      .expect("runtime not initialized")
+      .custom_protocol_ipc()
+  }
+
   fn csp(&self) -> Option<Csp> {
     if !crate::is_dev() {
       self.config.app.security.csp.clone()

@@ -891,6 +891,7 @@ trait ErasedRuntimeHandle<T: UserEvent>: fmt::Debug + Send + Sync + Any {
   fn hide(&self) -> Result<()>;
   fn set_device_event_filter(&self, filter: DeviceEventFilter);
   fn custom_scheme_url(&self, scheme: &str, https: bool) -> String;
+  fn custom_protocol_ipc(&self) -> bool;
   fn webview_version(&self) -> Result<String>;
   #[cfg(target_os = "android")]
   fn find_class<'a>(
@@ -990,6 +991,10 @@ impl<T: UserEvent, H: RuntimeHandle<T>> ErasedRuntimeHandle<T> for H {
 
   fn custom_scheme_url(&self, scheme: &str, https: bool) -> String {
     RuntimeHandle::custom_scheme_url(self, scheme, https)
+  }
+
+  fn custom_protocol_ipc(&self) -> bool {
+    RuntimeHandle::custom_protocol_ipc(self)
   }
 
   fn webview_version(&self) -> Result<String> {
@@ -1147,6 +1152,10 @@ impl<T: UserEvent> RuntimeHandle<T> for DynRuntimeHandle<T> {
 
   fn custom_scheme_url(&self, scheme: &str, https: bool) -> String {
     self.inner.custom_scheme_url(scheme, https)
+  }
+
+  fn custom_protocol_ipc(&self) -> bool {
+    self.inner.custom_protocol_ipc()
   }
 
   fn webview_version(&self) -> Result<String> {

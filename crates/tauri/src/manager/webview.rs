@@ -174,6 +174,10 @@ impl<R: Runtime> WebviewManager<R> {
       "
       .to_owned(),
     ));
+    all_initialization_scripts.push(main_frame_script(format!(
+      "Object.defineProperty(window.__TAURI_INTERNALS__, 'customProtocolIpc', {{ value: {} }})",
+      app_manager.custom_protocol_ipc()
+    )));
     all_initialization_scripts.push(main_frame_script(self.invoke_initialization_script.clone()));
     all_initialization_scripts.push(main_frame_script(format!(
       r#"

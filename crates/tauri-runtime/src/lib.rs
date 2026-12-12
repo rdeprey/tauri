@@ -404,6 +404,17 @@ pub trait RuntimeHandle<T: UserEvent>: Debug + Clone + Send + Sync + Sized + 'st
   /// serve custom protocols over `http(s)` can ignore it.
   fn custom_scheme_url(&self, scheme: &str, https: bool) -> String;
 
+  /// Whether the webview can read the body of a custom protocol request.
+  ///
+  /// When it can, Tauri's IPC sends commands to the `ipc` custom protocol, so binary arguments
+  /// reach Rust as raw bytes. When it can't, IPC goes through the runtime's `postMessage` handler
+  /// and arguments are serialized as JSON; only fetching channel data, which sends no body, still
+  /// uses the custom protocol. Android's system WebView can't read request bodies, so the default
+  /// is `false` there and `true` elsewhere.
+  fn custom_protocol_ipc(&self) -> bool {
+    !cfg!(target_os = "android")
+  }
+
   /// Returns the version of the underlying webview engine.
   fn webview_version(&self) -> Result<String>;
 

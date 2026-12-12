@@ -12,12 +12,12 @@
   const __TAURI_INVOKE_KEY__ = __TEMPLATE_invoke_key__
 
   const processIpcMessage = __RAW_process_ipc_message_fn__
-  const osName = __TEMPLATE_os_name__
   const fetchChannelDataCommand = __TEMPLATE_fetch_channel_data_command__
   let customProtocolIpcFailed = false
 
-  // on Android we never use it because Android does not have support to reading the request body
-  const canUseCustomProtocol = osName !== 'android'
+  // false when the webview can't read request bodies, as on Android's system WebView
+  // (see `RuntimeHandle::custom_protocol_ipc`)
+  const canUseCustomProtocol = window.__TAURI_INTERNALS__.customProtocolIpc
 
   function sendIpcMessage(message) {
     const { cmd, callback, error, payload, options } = message
